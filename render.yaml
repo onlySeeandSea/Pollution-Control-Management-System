@@ -1,0 +1,19 @@
+# Render Blueprint for the PSU Pollution Control Management System.
+# Runs the Next.js app as a Node web service. Without the Supabase variables
+# the app starts in Demonstration Mode (data kept in each visitor's browser).
+services:
+  - type: web
+    name: psu-pcms
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Optional: set these in the Render dashboard to switch to Supabase mode.
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false

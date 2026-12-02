@@ -304,16 +304,16 @@ export function LinkedDocuments({
         ) : null}
       </div>
       {docs.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-200 p-4 text-center text-sm text-slate-500">No documents attached yet.</p>
+        <p className="rounded-lg border border-dashed border-line p-4 text-center text-sm text-muted">No documents attached yet.</p>
       ) : (
-        <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+        <ul className="divide-y divide-line rounded-lg border border-line">
           {docs.map((d) => (
             <li key={d.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 p-3">
               <div className="min-w-0 flex-1 basis-52">
                 <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
                   {d.title} <SampleBadge show={!!d.isSample} />
                 </p>
-                <p className="break-words text-xs text-slate-500">
+                <p className="break-words text-xs text-muted">
                   {d.category} · {d.fileName} · {formatBytes(d.sizeBytes)} · v{d.version} · {formatDate(d.updatedAt.slice(0, 10))}
                 </p>
               </div>
@@ -330,7 +330,7 @@ export function LinkedDocuments({
                   </Button>
                 ) : null}
                 {can("delete") ? (
-                  <Button size="iconSm" variant="ghost" className="hover:text-red-600" onClick={() => actions.remove(d)} aria-label={`Delete ${d.title}`} title="Delete">
+                  <Button size="iconSm" variant="ghost" className="hover:text-bad" onClick={() => actions.remove(d)} aria-label={`Delete ${d.title}`} title="Delete">
                     <Trash2 />
                   </Button>
                 ) : null}

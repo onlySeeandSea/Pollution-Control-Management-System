@@ -213,7 +213,7 @@ export default function MonthlyPage() {
           </div>
         </CardHeader>
         {fromReference ? (
-          <p className="mx-5 mb-4 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-900 ring-1 ring-amber-200">
+          <p className="mx-5 mb-4 rounded-lg bg-gold-50 p-2.5 text-xs text-warn ring-1 ring-gold-400">
             These values were transcribed from the reference workbook (“WACS -standardized form.xlsx”). The workbook does not state the year or campus; they are stored under {year} (assumed) and
             “{campus}”. Verify before official use.
           </p>
@@ -241,13 +241,13 @@ export default function MonthlyPage() {
                 WC_CLASSIFICATIONS.map((c, ci) => {
                   const rowTotal = sum(MONTHS.map((_, m) => num(key(b, c.name, m + 1))));
                   return (
-                    <tr key={b + c.name} className={cn(ci === 0 && "border-t-2 border-slate-200")}>
+                    <tr key={b + c.name} className={cn(ci === 0 && "border-t-2 border-line")}>
                       {ci === 0 ? (
-                        <td rowSpan={5} className="sticky left-0 z-10 border-r border-slate-200 bg-white px-3 py-1.5 align-top font-medium text-ink">
+                        <td rowSpan={5} className="sticky left-0 z-10 border-r border-line bg-white px-3 py-1.5 align-top font-medium text-ink">
                           {b}
                         </td>
                       ) : null}
-                      <td className="sticky left-44 z-10 border-r border-slate-100 bg-white px-3 py-1 text-xs text-slate-600">
+                      <td className="sticky left-44 z-10 border-r border-line bg-white px-3 py-1 text-xs text-slate-600">
                         <span className="mr-1.5 inline-block size-2 rounded-sm" style={{ background: c.color }} aria-hidden />
                         {c.name}
                       </td>
@@ -268,7 +268,7 @@ export default function MonthlyPage() {
                               onChange={(e) => setGrid((g) => ({ ...g, [k]: e.target.value }))}
                               className={cn(
                                 "h-7 w-full min-w-14 rounded border px-1.5 text-right text-xs tabular focus:outline-none focus:ring-2 focus:ring-brand-500/25",
-                                err ? "border-red-500 bg-red-50" : changed ? "border-gold-400 bg-gold-50" : "border-transparent hover:border-slate-300 focus:border-brand-500",
+                                err ? "border-bad bg-bad-bg" : changed ? "border-gold-400 bg-gold-50" : "border-transparent hover:border-slate-300 focus:border-brand-500",
                                 !editable && "cursor-default",
                               )}
                             />
@@ -295,7 +295,7 @@ export default function MonthlyPage() {
           </table>
         </div>
         {editable ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3">
             <div className="flex items-center gap-2">
               <Input value={extraBuilding} onChange={(e) => setExtraBuilding(e.target.value)} placeholder="Add a building row" className="w-56" aria-label="Building name" />
               <Button
@@ -312,7 +312,7 @@ export default function MonthlyPage() {
               </Button>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-sm text-slate-500">{changes.length ? `${changes.length} unsaved change(s)` : "No unsaved changes"}</span>
+              <span className="text-sm text-muted">{changes.length ? `${changes.length} unsaved change(s)` : "No unsaved changes"}</span>
               <Button variant="ghost" onClick={resetGrid} disabled={!changes.length}>
                 <RotateCcw /> Revert
               </Button>
@@ -329,7 +329,7 @@ export default function MonthlyPage() {
           <ColumnChart categories={MONTHS.map((m) => m.slice(0, 3))} series={classSeries} unit="kg" ariaLabel="Monthly waste totals by classification" />
         </ChartCard>
         <ChartCard title="By building" description="Year total (kg)" table={{ columns: ["Building", "kg"], rows: byBuilding.map((b) => [b.label, b.value]) }}>
-          {byBuilding.length ? <BarList items={byBuilding} unit="kg" /> : <p className="py-6 text-center text-sm text-slate-500">No amounts recorded.</p>}
+          {byBuilding.length ? <BarList items={byBuilding} unit="kg" /> : <p className="py-6 text-center text-sm text-muted">No amounts recorded.</p>}
         </ChartCard>
       </div>
     </div>

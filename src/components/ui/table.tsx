@@ -11,11 +11,11 @@ export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>)
 }
 
 export function THead({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={cn("bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500", className)} {...props} />;
+  return <thead className={cn("bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-muted", className)} {...props} />;
 }
 
 export function TBody({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={cn("divide-y divide-slate-100", className)} {...props} />;
+  return <tbody className={cn("divide-y divide-line [&>tr:hover]:bg-[#f8fbff]", className)} {...props} />;
 }
 
 export function TR({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
@@ -23,11 +23,11 @@ export function TR({ className, ...props }: HTMLAttributes<HTMLTableRowElement>)
 }
 
 export function TH({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
-  return <th className={cn("border-b border-slate-200 px-3 py-2.5 font-semibold whitespace-nowrap", className)} {...props} />;
+  return <th className={cn("border-b-2 border-line px-3 py-2.5 font-semibold whitespace-nowrap", className)} {...props} />;
 }
 
 export function TD({ className, ...props }: TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("px-3 py-2.5 text-slate-700", className)} {...props} />;
+  return <td className={cn("px-3 py-2.5 text-ink", className)} {...props} />;
 }
 
 export function SortTH<K extends string>({

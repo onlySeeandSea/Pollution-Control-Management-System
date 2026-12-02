@@ -126,7 +126,7 @@ export default function ReportsPage() {
                         <Icon className={cn("mt-0.5 size-4 shrink-0", active ? "text-gold-300" : "text-brand-600")} />
                         <span>
                           <span className="block text-sm font-medium">{r.label}</span>
-                          <span className={cn("block text-xs", active ? "text-brand-100" : "text-slate-500")}>{r.description}</span>
+                          <span className={cn("block text-xs", active ? "text-brand-100" : "text-muted")}>{r.description}</span>
                         </span>
                       </button>
                     </li>
@@ -137,7 +137,7 @@ export default function ReportsPage() {
           </Card>
           <Card>
             <CardContent className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Filters</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Filters</p>
               {type === "aop-accomplishment" ? (
                 <Field label="Period" htmlFor="r-q">
                   <Select id="r-q" value={String(quarter)} onChange={(e) => setQuarter(Number(e.target.value) as 0 | 1 | 2 | 3 | 4)}>
@@ -240,8 +240,8 @@ export default function ReportsPage() {
                   </Field>
                 </div>
               ) : null}
-              {!["aop-accomplishment", "aop-status", "wacs-study", "wacs-summary", "waste-monthly", "documents"].includes(type) && !showCampus && !showDates ? <p className="text-sm text-slate-500">No filters for this report.</p> : null}
-              <p className="text-xs text-slate-500">Signatories are set in Settings → Report signatories.</p>
+              {!["aop-accomplishment", "aop-status", "wacs-study", "wacs-summary", "waste-monthly", "documents"].includes(type) && !showCampus && !showDates ? <p className="text-sm text-muted">No filters for this report.</p> : null}
+              <p className="text-xs text-muted">Signatories are set in Settings → Report signatories.</p>
             </CardContent>
           </Card>
         </div>
@@ -249,7 +249,7 @@ export default function ReportsPage() {
           {built ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm text-slate-500">Preview</p>
+                <p className="text-sm text-muted">Preview</p>
                 <ReportActions spec={built.spec} extraSheets={built.extra} />
               </div>
               <ReportDocument spec={built.spec} />

@@ -93,7 +93,7 @@ function OfficerView({ officer }: { officer: PcoOfficer }) {
                   ["Remarks", officer.remarks || "—"],
                 ].map(([k, v]) => (
                   <div key={k}>
-                    <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{k}</dt>
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted">{k}</dt>
                     <dd className="mt-0.5 text-ink">{v}</dd>
                   </div>
                 ))}
@@ -116,7 +116,7 @@ function OfficerView({ officer }: { officer: PcoOfficer }) {
               ) : null}
             </CardHeader>
             {records.length === 0 ? (
-              <CardContent className="text-sm text-slate-500">No compliance records yet.</CardContent>
+              <CardContent className="text-sm text-muted">No compliance records yet.</CardContent>
             ) : (
               <TableWrap>
                 <Table>
@@ -157,29 +157,29 @@ function OfficerView({ officer }: { officer: PcoOfficer }) {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Status</span>
+                <span className="text-muted">Status</span>
                 <Badge variant={a.status === "Valid" ? "success" : a.status === "Renewal due soon" ? "warning" : a.status === "Renewal overdue" ? "danger" : "neutral"}>{a.status}</Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Accreditation no.</span>
+                <span className="text-muted">Accreditation no.</span>
                 <span className="font-medium">{officer.accreditationNo || "—"}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Accredited on</span>
+                <span className="text-muted">Accredited on</span>
                 <span>{formatDate(officer.accreditationDate)}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Renewal due (3 years)</span>
+                <span className="text-muted">Renewal due (3 years)</span>
                 <span className="font-medium">{formatDate(a.renewal)}</span>
               </div>
-              {a.days !== null ? <p className="text-xs text-slate-500">{a.days >= 0 ? `${a.days} days remaining` : `${-a.days} days overdue`}</p> : null}
-              <div className="border-t border-slate-100 pt-3">
+              {a.days !== null ? <p className="text-xs text-muted">{a.days >= 0 ? `${a.days} days remaining` : `${-a.days} days overdue`}</p> : null}
+              <div className="border-t border-line pt-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">40-hour Basic PCO Training</span>
+                  <span className="text-muted">40-hour Basic PCO Training</span>
                   {officer.basicTrainingDate ? <Badge variant="success">Completed</Badge> : <Badge variant="warning">Not recorded</Badge>}
                 </div>
                 {officer.basicTrainingDate ? (
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-muted">
                     {formatDate(officer.basicTrainingDate)} · {officer.basicTrainingProvider || "provider not recorded"}
                   </p>
                 ) : null}
@@ -224,7 +224,7 @@ function QualificationsCard({ officer }: { officer: PcoOfficer }) {
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Basic qualifications</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Basic qualifications</p>
           {JD_BASIC_QUALIFICATIONS.map((b) => (
             <label key={b.key} className="flex cursor-pointer items-start gap-2 py-1 text-sm">
               <input type="checkbox" checked={!!q[b.key]} onChange={() => toggle(b.key)} disabled={!can("edit")} className="mt-0.5 size-4 accent-brand-700" />
@@ -233,7 +233,7 @@ function QualificationsCard({ officer }: { officer: PcoOfficer }) {
           ))}
         </div>
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
             Competency requirements {cat ? `— Category ${cat}` : "(set the campus category in the profile)"}
           </p>
           {cat ? (
@@ -244,7 +244,7 @@ function QualificationsCard({ officer }: { officer: PcoOfficer }) {
               </label>
             ))
           ) : (
-            <p className="text-sm text-slate-500">The JD defines different requirements for Category A and Category B campuses.</p>
+            <p className="text-sm text-muted">The JD defines different requirements for Category A and Category B campuses.</p>
           )}
         </div>
         {can("edit") ? (
@@ -283,7 +283,7 @@ function CompetencyCard({ officer }: { officer: PcoOfficer }) {
           <CardTitle>Competency assessment</CardTitle>
           <CardDescription>Rate 1–5 against the JD desired level (4). Legend: 4 = {JD_COMPETENCY_LEGEND[4]}</CardDescription>
         </div>
-        <div className="w-40 text-right text-xs text-slate-500">
+        <div className="w-40 text-right text-xs text-muted">
           {meeting}/{JD_COMPETENCIES.length} at desired level
           <Progress value={meeting / JD_COMPETENCIES.length} tone="success" className="mt-1" />
         </div>
@@ -304,7 +304,7 @@ function CompetencyCard({ officer }: { officer: PcoOfficer }) {
               return (
                 <TR key={c.key}>
                   <TD>
-                    <p className="text-xs text-slate-500">{c.group}</p>
+                    <p className="text-xs text-muted">{c.group}</p>
                     <p>{c.label}</p>
                   </TD>
                   <TD className="text-center">{c.desired}</TD>
@@ -341,7 +341,7 @@ function CompetencyCard({ officer }: { officer: PcoOfficer }) {
         </Table>
       </TableWrap>
       {can("edit") ? (
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 px-5 py-3">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-3">
           <label htmlFor="assessed-on" className="text-sm text-slate-600">
             Assessed on
           </label>
@@ -406,7 +406,7 @@ function TrainingsCard({ officer }: { officer: PcoOfficer }) {
         ) : null}
       </CardHeader>
       {list.length === 0 ? (
-        <CardContent className="text-sm text-slate-500">No trainings recorded.</CardContent>
+        <CardContent className="text-sm text-muted">No trainings recorded.</CardContent>
       ) : (
         <TableWrap>
           <Table>
@@ -423,7 +423,7 @@ function TrainingsCard({ officer }: { officer: PcoOfficer }) {
                 <TR key={t.id}>
                   <TD>
                     <span className="font-medium text-ink">{t.title}</span> <SampleBadge show={!!t.isSample} />
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted">
                       {t.trainingType}
                       {t.provider ? ` · ${t.provider}` : ""}
                     </p>
@@ -441,7 +441,7 @@ function TrainingsCard({ officer }: { officer: PcoOfficer }) {
                         <Button
                           size="iconSm"
                           variant="ghost"
-                          className="hover:text-red-600"
+                          className="hover:text-bad"
                           aria-label={`Delete ${t.title}`}
                           onClick={async () => {
                             if (await confirm({ title: "Delete training record?", description: t.title, destructive: true, confirmLabel: "Delete" })) {

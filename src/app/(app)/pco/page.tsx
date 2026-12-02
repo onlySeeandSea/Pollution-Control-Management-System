@@ -113,7 +113,7 @@ function DutiesTab() {
                 </li>
               ))}
             </ol>
-            <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">{JD_LIABILITY}</p>
+            <p className="mt-4 rounded-lg bg-gold-50 p-3 text-sm text-warn ring-1 ring-gold-400">{JD_LIABILITY}</p>
             <p className="mt-3 rounded-lg bg-brand-50 p-3 text-sm text-brand-900 ring-1 ring-brand-100">
               Duties 4, 6, 8–10 and 13 are tracked against the EMB permits in{" "}
               <Link href="/compliance" className="font-medium underline">
@@ -140,7 +140,7 @@ function DutiesTab() {
                 <TBody>
                   {JD_COMPETENCIES.map((c) => (
                     <TR key={c.key}>
-                      <TD className="whitespace-nowrap text-xs text-slate-500">{c.group}</TD>
+                      <TD className="whitespace-nowrap text-xs text-muted">{c.group}</TD>
                       <TD>{c.label}</TD>
                       <TD className="text-center font-semibold">{c.desired}</TD>
                     </TR>
@@ -150,7 +150,7 @@ function DutiesTab() {
             </TableWrap>
             <div className="grid gap-3 sm:grid-cols-2">
               {JD_SKILL_INDICATORS.map((s) => (
-                <div key={s.skill} className="rounded-lg border border-slate-200 p-3 text-sm">
+                <div key={s.skill} className="rounded-lg border border-line p-3 text-sm">
                   <p className="font-medium text-ink">{s.skill}</p>
                   <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-600">
                     {s.indicators.map((i) => (
@@ -161,7 +161,7 @@ function DutiesTab() {
               ))}
             </div>
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Legend (competency level)</p>
+              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">Legend (competency level)</p>
               <ul className="space-y-1 text-xs text-slate-600">
                 {[5, 4, 3, 2, 1].map((n) => (
                   <li key={n}>
@@ -223,7 +223,7 @@ function DutiesTab() {
                 </ol>
               </div>
             ))}
-            <p className="rounded-md bg-slate-50 p-2 text-xs text-slate-500">The JD does not list which PSU campuses are Category A or B; set it per officer.</p>
+            <p className="rounded-md bg-slate-50 p-2 text-xs text-muted">The JD does not list which PSU campuses are Category A or B; set it per officer.</p>
           </CardContent>
         </Card>
         <Card>
@@ -306,7 +306,7 @@ function OfficersTab() {
                         {o.fullName}
                       </Link>{" "}
                       <SampleBadge show={!!o.isSample} />
-                      <p className="text-xs text-slate-500">{o.designation}</p>
+                      <p className="text-xs text-muted">{o.designation}</p>
                     </TD>
                     <TD>{o.campus}</TD>
                     <TD>{o.campusCategory || "—"}</TD>
@@ -330,7 +330,7 @@ function OfficersTab() {
                           <Button
                             size="iconSm"
                             variant="ghost"
-                            className="hover:text-red-600"
+                            className="hover:text-bad"
                             aria-label={`Delete ${o.fullName}`}
                             title="Delete"
                             onClick={async () => {
@@ -430,21 +430,21 @@ function ComplianceTab() {
                   <TR key={r.id}>
                     <TD className="max-w-56">
                       <p className="text-sm">{r.recordType}</p>
-                      <p className="text-xs text-slate-500">JD duty {dutyLabel(r.dutyNo)}</p>
+                      <p className="text-xs text-muted">JD duty {dutyLabel(r.dutyNo)}</p>
                     </TD>
                     <TD>
                       <span className="font-medium text-ink">{r.title}</span> <SampleBadge show={!!r.isSample} />
-                      {r.periodCovered ? <p className="text-xs text-slate-500">{r.periodCovered}</p> : null}
+                      {r.periodCovered ? <p className="text-xs text-muted">{r.periodCovered}</p> : null}
                     </TD>
                     <TD>
                       <p>{r.campus}</p>
-                      <p className="text-xs text-slate-500">{officerName(r.officerId)}</p>
+                      <p className="text-xs text-muted">{officerName(r.officerId)}</p>
                     </TD>
                     <TD className="whitespace-nowrap">{formatDate(r.dueDate)}</TD>
                     <TD className="whitespace-nowrap">{formatDate(r.submittedDate)}</TD>
                     <TD>
                       <Badge variant={st === "Submitted" ? "success" : st === "Overdue" ? "danger" : st === "Due soon" ? "warning" : "neutral"}>{st}</Badge>
-                      {r.status !== "Submitted" ? <p className="mt-0.5 text-xs text-slate-500">{r.status}</p> : null}
+                      {r.status !== "Submitted" ? <p className="mt-0.5 text-xs text-muted">{r.status}</p> : null}
                     </TD>
                     <TD className="text-right">
                       <div className="flex justify-end gap-1">
@@ -475,7 +475,7 @@ function ComplianceTab() {
                           <Button
                             size="iconSm"
                             variant="ghost"
-                            className="hover:text-red-600"
+                            className="hover:text-bad"
                             aria-label={`Delete ${r.title}`}
                             title="Delete"
                             onClick={async () => {
@@ -555,7 +555,7 @@ function IncidentsTab() {
 
   return (
     <div className="space-y-4">
-      <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+      <p className="rounded-lg border border-[#f4c2c2] bg-bad-bg p-3 text-sm text-bad">
         JD duties 12–13: report in writing within <strong>24 hours</strong> to the concerned EMB Regional Office any breakdown of a pollution source/control facility or monitoring
         instrument, any release of chemicals or hazardous wastes, and any exceedance of effluent/emission standards. The report shall include date/time, cause(s), and a description with
         the estimated amount released and interim/contingency measures.
@@ -597,11 +597,11 @@ function IncidentsTab() {
                       <TD className="whitespace-nowrap">{formatDateTime(i.occurredAt)}</TD>
                       <TD className="max-w-64">
                         {i.incidentType} <SampleBadge show={!!i.isSample} />
-                        <p className="text-xs text-slate-500">{i.causes}</p>
+                        <p className="text-xs text-muted">{i.causes}</p>
                       </TD>
                       <TD>
                         {i.campus}
-                        <p className="text-xs text-slate-500">{i.location}</p>
+                        <p className="text-xs text-muted">{i.location}</p>
                       </TD>
                       <TD className="whitespace-nowrap">{formatDateTime(i.reportedToEmbAt, "Not yet")}</TD>
                       <TD>
@@ -628,7 +628,7 @@ function IncidentsTab() {
                             <Button
                               size="iconSm"
                               variant="ghost"
-                              className="hover:text-red-600"
+                              className="hover:text-bad"
                               aria-label="Delete incident"
                               title="Delete"
                               onClick={async () => {
@@ -736,7 +736,7 @@ function FacilitiesTab() {
                 <TR key={f.id}>
                   <TD>
                     <span className="font-medium text-ink">{f.name}</span> <SampleBadge show={!!f.isSample} />
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted">
                       {f.facilityType}
                       {f.location ? ` · ${f.location}` : ""}
                     </p>
@@ -757,7 +757,7 @@ function FacilitiesTab() {
                         <Button
                           size="iconSm"
                           variant="ghost"
-                          className="hover:text-red-600"
+                          className="hover:text-bad"
                           aria-label={`Delete ${f.name}`}
                           title="Delete"
                           onClick={async () => {

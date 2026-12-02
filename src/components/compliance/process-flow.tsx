@@ -130,9 +130,9 @@ export function ProcessFlow() {
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               <p className="font-semibold text-ink">{selected.label}</p>
-              {selected.sourceLabel ? <p className="text-xs text-slate-500">As printed in the source: “{selected.sourceLabel}”</p> : null}
+              {selected.sourceLabel ? <p className="text-xs text-muted">As printed in the source: “{selected.sourceLabel}”</p> : null}
               <p>
-                <span className="text-slate-500">Responsible: </span>
+                <span className="text-muted">Responsible: </span>
                 {selected.responsible || "—"}
               </p>
               <p className="text-slate-700">{selected.details || "—"}</p>

@@ -88,36 +88,36 @@ export default function AopPage() {
             </div>
             <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
               <div>
-                <dt className="inline text-slate-500">Strategic goal: </dt>
+                <dt className="inline text-muted">Strategic goal: </dt>
                 <dd className="inline">{plan.strategicGoal}</dd>
               </div>
               <div>
-                <dt className="inline text-slate-500">Key result area: </dt>
+                <dt className="inline text-muted">Key result area: </dt>
                 <dd className="inline">{plan.keyResultArea}</dd>
               </div>
               <div>
-                <dt className="inline text-slate-500">Prepared by: </dt>
+                <dt className="inline text-muted">Prepared by: </dt>
                 <dd className="inline">
                   {plan.preparedBy}, {plan.preparedByTitle}
                 </dd>
               </div>
               <div>
-                <dt className="inline text-slate-500">Noted: </dt>
+                <dt className="inline text-muted">Noted: </dt>
                 <dd className="inline">
                   {plan.notedBy}, {plan.notedByTitle}
                 </dd>
               </div>
             </dl>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted">
               Source: {plan.source || "entered in system"} · Coverage period: January–December {plan.year} ·{" "}
               {cq === 0 ? `Plan year has not started (begins Jan 1, ${plan.year})` : cq === 4 && today.getFullYear() > plan.year ? "Plan year ended" : `Current quarter: Q${cq}`}
             </p>
           </CardContent>
-          <div className="flex flex-col justify-center gap-2 border-t border-slate-100 bg-brand-50/60 px-6 py-4 lg:w-72 lg:border-l lg:border-t-0">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Overall progress</p>
+          <div className="flex flex-col justify-center gap-2 border-t border-line bg-brand-50/60 px-6 py-4 lg:w-72 lg:border-l lg:border-t-0">
+            <p className="text-xs font-medium uppercase tracking-wide text-muted">Overall progress</p>
             <p className="text-3xl font-semibold text-brand-800 tabular">{formatPercent(avg, 0)}</p>
             <Progress value={avg} />
-            <p className="text-xs text-slate-500">Mean of KPI actual-vs-total-target ratios</p>
+            <p className="text-xs text-muted">Mean of KPI actual-vs-total-target ratios</p>
           </div>
         </div>
       </Card>
@@ -145,7 +145,7 @@ export default function AopPage() {
           <option value="UNIVERSITY">University</option>
           <option value="CAMPUS">Campus</option>
         </Select>
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-muted">
           {filtered.length} of {acts.length} activities
         </span>
       </div>
@@ -160,7 +160,7 @@ export default function AopPage() {
             const a = p.activity;
             const docs = data.documents.filter((d) => d.linkedType === "aop_activity" && d.linkedId === a.id).length;
             return (
-              <Link key={a.id} href={`/aop/${a.id}`} className="block rounded-xl border border-slate-200 bg-white p-4 shadow-card transition hover:border-brand-300 hover:shadow-md sm:p-5">
+              <Link key={a.id} href={`/aop/${a.id}`} className="block rounded-xl border border-line bg-white p-4 shadow-card transition hover:border-brand-300 hover:shadow-md sm:p-5">
                 <div className="flex flex-wrap items-start gap-4">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-sm font-semibold text-white">{a.seq}</span>
                   <div className="min-w-0 flex-1">
@@ -172,12 +172,12 @@ export default function AopPage() {
                           <AlertTriangle className="size-3" /> Behind planned-to-date
                         </Badge>
                       ) : null}
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-muted">
                         {a.responsibleUnits} · {docs} evidence file{docs === 1 ? "" : "s"}
                       </span>
                     </div>
                     <p className="mt-1.5 font-medium text-ink">{a.objective}</p>
-                    <p className="mt-0.5 text-sm text-slate-500">{a.ppa}</p>
+                    <p className="mt-0.5 text-sm text-muted">{a.ppa}</p>
                     <div className="mt-3 grid gap-2 md:grid-cols-2">
                       {p.indicators.map((ip) => (
                         <div key={ip.indicator.id} className="rounded-lg bg-slate-50 p-2.5">
@@ -188,7 +188,7 @@ export default function AopPage() {
                               {formatNumber(ip.actualToDate)} / {ip.indicator.total || "—"}
                             </span>
                           </div>
-                          <div className="mt-1.5 flex gap-1 text-[10px] text-slate-500">
+                          <div className="mt-1.5 flex gap-1 text-[10px] text-muted">
                             {ip.quarters.map((q) => (
                               <span key={q.quarter} className="rounded bg-white px-1.5 py-0.5 ring-1 ring-slate-200">
                                 Q{q.quarter}: {q.target || "—"}

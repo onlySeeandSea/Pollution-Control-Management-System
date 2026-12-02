@@ -103,7 +103,7 @@ function PermitView({ permit }: { permit: EnvPermit }) {
             {can("delete") ? (
               <Button
                 variant="ghost"
-                className="text-red-600 hover:bg-red-50"
+                className="text-bad hover:bg-bad-bg"
                 onClick={async () => {
                   if (await confirm({ title: "Delete this permit record?", description: `${permit.permitNo} and its monitoring results will be deleted. Attached files stay in Document Management.`, destructive: true, confirmLabel: "Delete" })) {
                     await remove("env_permits", permit.id, { audit: `Deleted permit ${permit.permitNo}` });
@@ -144,7 +144,7 @@ function PermitView({ permit }: { permit: EnvPermit }) {
                   ["Source", permit.source],
                 ].map(([k, v]) => (
                   <div key={k}>
-                    <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{k}</dt>
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted">{k}</dt>
                     <dd className="mt-0.5 text-ink">{v}</dd>
                   </div>
                 ))}
@@ -297,7 +297,7 @@ function PermitView({ permit }: { permit: EnvPermit }) {
                   return (
                     <li key={d.quarter} className="flex items-center justify-between gap-2">
                       <span>
-                        Q{d.quarter} <span className="text-slate-500">({d.coverage})</span>
+                        Q{d.quarter} <span className="text-muted">({d.coverage})</span>
                       </span>
                       <span className="flex items-center gap-2">
                         <span className="tabular">{formatDate(d.due)}</span>
@@ -308,7 +308,7 @@ function PermitView({ permit }: { permit: EnvPermit }) {
                 })}
               </ul>
               {can("create") && (permit.smrQuarterly || permit.permitType.startsWith("Hazardous")) ? (
-                <div className="flex items-center gap-2 border-t border-slate-100 pt-3">
+                <div className="flex items-center gap-2 border-t border-line pt-3">
                   <Select value={String(smrYear)} onChange={(e) => setSmrYear(Number(e.target.value))} className="w-28" aria-label="Coverage year">
                     {[thisYear - 1, thisYear, thisYear + 1, thisYear + 2].map((y) => (
                       <option key={y}>{y}</option>

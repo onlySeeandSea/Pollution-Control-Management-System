@@ -71,22 +71,22 @@ export function ReportActions({ spec, extraSheets, size = "default" }: { spec: R
 /** Institutional printable rendering of a ReportSpec. */
 export function ReportDocument({ spec, className }: { spec: ReportSpec; className?: string }) {
   return (
-    <article className={cn("print-area rounded-xl border border-slate-200 bg-white p-6 text-ink shadow-card sm:p-8", className)}>
+    <article className={cn("print-area rounded-xl border border-line bg-white p-6 text-ink shadow-card sm:p-8", className)}>
       <header className="flex items-center gap-4 border-b-[3px] border-brand-700 pb-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/psu-logo.jpg" alt="Pangasinan State University seal" className="size-16 shrink-0 object-contain" />
         <div className="leading-tight">
-          <p className="text-[11px] text-slate-500">{INSTITUTION_LINES.republic}</p>
+          <p className="text-[11px] text-muted">{INSTITUTION_LINES.republic}</p>
           <p className="text-lg font-bold tracking-wide text-brand-900">{INSTITUTION_LINES.name}</p>
           <p className="text-sm">{spec.office}</p>
-          <p className="text-[11px] text-slate-500">{INSTITUTION_LINES.location}</p>
+          <p className="text-[11px] text-muted">{INSTITUTION_LINES.location}</p>
         </div>
       </header>
       <div className="h-0.5 bg-gold-400" aria-hidden />
       <div className="mt-5">
         <h2 className="text-lg font-bold uppercase tracking-wide">{spec.title}</h2>
         {spec.subtitle ? <p className="text-sm text-slate-700">{spec.subtitle}</p> : null}
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-muted">
           {spec.period ? <>Reporting period: {spec.period} · </> : null}Generated: {spec.generatedAt}
           {spec.generatedBy ? ` by ${spec.generatedBy}` : ""}
         </p>
@@ -95,14 +95,14 @@ export function ReportDocument({ spec, className }: { spec: ReportSpec; classNam
       {spec.sections.map((s, si) => (
         <section key={si} className="mt-6">
           {s.heading ? (
-            <h3 className="mb-2 border-b border-slate-200 pb-1 text-sm font-semibold text-brand-900">{s.heading}</h3>
+            <h3 className="mb-2 border-b border-line pb-1 text-sm font-semibold text-brand-900">{s.heading}</h3>
           ) : null}
           {s.kind === "text" ? <p className="whitespace-pre-line text-sm">{s.text}</p> : null}
           {s.kind === "kv" ? (
             <dl className="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-[minmax(140px,220px)_1fr]">
               {s.pairs.map(([k, v]) => (
                 <div key={k} className="contents">
-                  <dt className="font-medium text-slate-500">{k}</dt>
+                  <dt className="font-medium text-muted">{k}</dt>
                   <dd className="whitespace-pre-line">{v || "—"}</dd>
                 </div>
               ))}
@@ -111,7 +111,7 @@ export function ReportDocument({ spec, className }: { spec: ReportSpec; classNam
           {s.kind === "stats" ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {s.items.map((it) => (
-                <div key={it.label} className="rounded-lg border border-slate-200 bg-brand-50/60 p-3">
+                <div key={it.label} className="rounded-lg border border-line bg-brand-50/60 p-3">
                   <p className="text-lg font-semibold text-brand-800 tabular">{it.value}</p>
                   <p className="text-xs text-slate-600">{it.label}</p>
                 </div>
@@ -133,7 +133,7 @@ export function ReportDocument({ spec, className }: { spec: ReportSpec; classNam
                 <tbody>
                   {s.rows.length === 0 ? (
                     <tr>
-                      <td colSpan={s.columns.length} className="border border-slate-200 px-2 py-3 text-center italic text-slate-500">
+                      <td colSpan={s.columns.length} className="border border-line px-2 py-3 text-center italic text-muted">
                         {s.emptyText ?? "No records for the selected filters."}
                       </td>
                     </tr>
@@ -146,7 +146,7 @@ export function ReportDocument({ spec, className }: { spec: ReportSpec; classNam
                             <td
                               key={ci}
                               className={cn(
-                                "border border-slate-200 px-2 py-1.5 align-top",
+                                "border border-line px-2 py-1.5 align-top",
                                 s.columns[ci]?.align === "right" && "text-right tabular",
                                 s.columns[ci]?.align === "center" && "text-center",
                               )}
@@ -170,7 +170,7 @@ export function ReportDocument({ spec, className }: { spec: ReportSpec; classNam
             .filter((s) => s.name || s.title)
             .map((s) => (
               <div key={s.label} className="text-sm">
-                <p className="text-slate-500">{s.label}:</p>
+                <p className="text-muted">{s.label}:</p>
                 <div className="mt-8 w-64 border-t border-ink pt-1">
                   <p className="font-semibold">{s.name}</p>
                   <p className="text-xs text-slate-600">{s.title}</p>

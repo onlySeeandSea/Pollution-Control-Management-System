@@ -125,14 +125,14 @@ function PermitsTab() {
                           {p.permitNo}
                         </Link>{" "}
                         <SampleBadge show={!!p.isSample} />
-                        <p className="text-xs text-slate-500">{p.permitType}</p>
+                        <p className="text-xs text-muted">{p.permitType}</p>
                       </TD>
                       <TD className="max-w-72 text-xs">{p.establishment || p.campus}</TD>
                       <TD className="whitespace-nowrap">{formatDate(p.dateIssued)}</TD>
                       <TD className="whitespace-nowrap">{p.expiryDate ? formatDate(p.expiryDate) : "—"}</TD>
                       <TD>
                         <Badge variant={permitStatusVariant(st.status)}>{st.status}</Badge>
-                        {st.days !== null && st.days >= 0 ? <p className="mt-0.5 text-xs text-slate-500">{st.days} days left</p> : null}
+                        {st.days !== null && st.days >= 0 ? <p className="mt-0.5 text-xs text-muted">{st.days} days left</p> : null}
                       </TD>
                       <TD>{files ? <Badge variant="brand">{files}</Badge> : <span className="text-xs text-slate-400">No scan yet</span>}</TD>
                     </TR>
@@ -154,7 +154,7 @@ function MonitoringTab() {
   const [dialog, setDialog] = useState<{ r: MonitoringResult | null } | null>(null);
   return (
     <div className="space-y-4">
-      <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">
+      <p className="rounded-lg bg-gold-50 p-3 text-sm text-warn ring-1 ring-gold-400">
         Discharge permit condition 8: conduct wastewater sampling annually per source and submit analyses for the listed parameters; desludge regularly through a DOH-accredited desludger (not
         more than one year from submission). JD duty 13: report any exceedance in writing within 24 hours of securing the laboratory results.
       </p>

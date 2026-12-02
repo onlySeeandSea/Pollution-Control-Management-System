@@ -121,7 +121,7 @@ function ActivityView({ activity }: { activity: AopActivity }) {
                   ["Remarks", activity.remarks || "—"],
                 ].map(([k, v]) => (
                   <div key={k}>
-                    <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{k}</dt>
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted">{k}</dt>
                     <dd className="mt-0.5 whitespace-pre-line text-ink">{v}</dd>
                   </div>
                 ))}
@@ -151,13 +151,13 @@ function ActivityView({ activity }: { activity: AopActivity }) {
               ) : null}
             </CardHeader>
             <CardContent className="space-y-5">
-              {prog.indicators.length === 0 ? <p className="text-sm text-slate-500">No KPI defined.</p> : null}
+              {prog.indicators.length === 0 ? <p className="text-sm text-muted">No KPI defined.</p> : null}
               {prog.indicators.map((ip) => (
-                <div key={ip.indicator.id} className="rounded-lg border border-slate-200">
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 p-3">
+                <div key={ip.indicator.id} className="rounded-lg border border-line">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line p-3">
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-ink">{ip.indicator.label}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted">
                         Baseline 2027: {ip.indicator.baseline || "—"} · Measured as {ip.indicator.aggregation === "sustain" ? "sustained level (latest quarter)" : "cumulative total"}
                       </p>
                     </div>
@@ -196,7 +196,7 @@ function ActivityView({ activity }: { activity: AopActivity }) {
                           {ip.quarters.map((q) => (
                             <TD key={q.quarter} className="text-center">
                               {q.actual !== null ? (
-                                <span className={q.targetNum !== null && q.actual < q.targetNum ? "font-semibold text-amber-700" : "font-semibold text-emerald-700"}>{formatNumber(q.actual)}</span>
+                                <span className={q.targetNum !== null && q.actual < q.targetNum ? "font-semibold text-warn" : "font-semibold text-ok"}>{formatNumber(q.actual)}</span>
                               ) : can("edit") ? (
                                 <button type="button" className="text-brand-700 hover:underline cursor-pointer" onClick={() => setAccDialog({ rec: null, q: q.quarter })}>
                                   + add
@@ -228,7 +228,7 @@ function ActivityView({ activity }: { activity: AopActivity }) {
               </div>
             </CardHeader>
             {accs.length === 0 ? (
-              <CardContent className="text-sm text-slate-500">No accomplishments recorded yet.</CardContent>
+              <CardContent className="text-sm text-muted">No accomplishments recorded yet.</CardContent>
             ) : (
               <TableWrap>
                 <Table>
@@ -252,7 +252,7 @@ function ActivityView({ activity }: { activity: AopActivity }) {
                         <TD className="text-center font-semibold">{formatNumber(a.actualValue)}</TD>
                         <TD className="max-w-md">
                           {a.accomplishment} <SampleBadge show={!!a.isSample} />
-                          {a.remarks ? <p className="text-xs text-slate-500">{a.remarks}</p> : null}
+                          {a.remarks ? <p className="text-xs text-muted">{a.remarks}</p> : null}
                         </TD>
                         <TD className="whitespace-nowrap">{formatDate(a.implementationDate)}</TD>
                         <TD className="text-right">
@@ -266,7 +266,7 @@ function ActivityView({ activity }: { activity: AopActivity }) {
                               <Button
                                 size="iconSm"
                                 variant="ghost"
-                                className="hover:text-red-600"
+                                className="hover:text-bad"
                                 aria-label="Delete accomplishment"
                                 onClick={async () => {
                                   if (await confirm({ title: "Delete accomplishment?", description: `Q${a.quarter}: ${a.accomplishment.slice(0, 120)}`, destructive: true, confirmLabel: "Delete" })) {

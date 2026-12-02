@@ -52,7 +52,7 @@ function Tooltip({ hover }: { hover: Hover | null }) {
   if (!hover) return null;
   return (
     <div
-      className="pointer-events-none absolute z-10 min-w-36 -translate-x-1/2 -translate-y-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-pop"
+      className="pointer-events-none absolute z-10 min-w-36 -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-white px-3 py-2 text-xs shadow-pop"
       style={{ left: hover.x, top: hover.y - 8 }}
     >
       <p className="mb-1 font-semibold text-ink">{hover.title}</p>
@@ -209,7 +209,7 @@ export function BarList({
             <span className="truncate text-slate-600">{it.label}</span>
             <span className="shrink-0 font-medium text-ink tabular">
               {fmt(it.value)}
-              {it.hint ? <span className="ml-1 font-normal text-slate-500">{it.hint}</span> : null}
+              {it.hint ? <span className="ml-1 font-normal text-muted">{it.hint}</span> : null}
             </span>
           </div>
           <div className="h-2.5 w-full rounded-r bg-slate-100">
@@ -292,7 +292,7 @@ export function DonutChart({
             </span>
             <span className="shrink-0 text-ink tabular">
               {fmt(i.value)}
-              <span className="ml-1.5 text-slate-500">{total ? `${((i.value / total) * 100).toFixed(1)}%` : "—"}</span>
+              <span className="ml-1.5 text-muted">{total ? `${((i.value / total) * 100).toFixed(1)}%` : "—"}</span>
             </span>
           </li>
         ))}
@@ -326,11 +326,11 @@ export function ChartCard({
 }) {
   const [showTable, setShowTable] = useState(false);
   return (
-    <section className={cn("rounded-xl border border-slate-200 bg-white shadow-card", className)}>
+    <section className={cn("rounded-xl border border-line bg-white shadow-card", className)}>
       <header className="flex flex-wrap items-start justify-between gap-2 px-5 pt-4">
         <div>
           <h3 className="text-sm font-semibold text-ink">{title}</h3>
-          {description ? <p className="mt-0.5 text-xs text-slate-500">{description}</p> : null}
+          {description ? <p className="mt-0.5 text-xs text-muted">{description}</p> : null}
         </div>
         <div className="flex items-center gap-2">
           {action}
@@ -346,9 +346,9 @@ export function ChartCard({
           <div className="max-h-72 overflow-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-slate-500">
+                <tr className="text-left text-muted">
                   {table.columns.map((c) => (
-                    <th key={c} className="border-b border-slate-200 py-1.5 pr-3 font-semibold">
+                    <th key={c} className="border-b border-line py-1.5 pr-3 font-semibold">
                       {c}
                     </th>
                   ))}
@@ -356,7 +356,7 @@ export function ChartCard({
               </thead>
               <tbody>
                 {table.rows.map((r, i) => (
-                  <tr key={i} className="border-b border-slate-100">
+                  <tr key={i} className="border-b border-line">
                     {r.map((v, j) => (
                       <td key={j} className={cn("py-1.5 pr-3", typeof v === "number" && "tabular text-right")}>
                         {typeof v === "number" ? formatNumber(v) : v}

@@ -260,11 +260,11 @@ function UsersTab() {
                 <TR key={r}>
                   <TD>
                     <p className="font-medium text-ink">{ROLE_LABELS[r]}</p>
-                    <p className="text-xs text-slate-500">{ROLE_DESCRIPTIONS[r]}</p>
+                    <p className="text-xs text-muted">{ROLE_DESCRIPTIONS[r]}</p>
                   </TD>
                   {ALL_PERMISSIONS.map((p) => (
                     <TD key={p} className="text-center">
-                      {permissionsFor(r).includes(p) ? <Check className="mx-auto size-4 text-emerald-600" aria-label="Allowed" /> : <X className="mx-auto size-4 text-slate-300" aria-label="Not allowed" />}
+                      {permissionsFor(r).includes(p) ? <Check className="mx-auto size-4 text-ok" aria-label="Allowed" /> : <X className="mx-auto size-4 text-slate-300" aria-label="Not allowed" />}
                     </TD>
                   ))}
                 </TR>
@@ -300,7 +300,7 @@ function DataTab() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            {mode === "demo" ? <FlaskConical className="size-4 text-gold-600" /> : <Database className="size-4 text-emerald-600" />}
+            {mode === "demo" ? <FlaskConical className="size-4 text-gold-600" /> : <Database className="size-4 text-ok" />}
             Storage mode
           </CardTitle>
           <Badge variant={mode === "demo" ? "gold" : "success"}>{mode === "demo" ? "Demonstration Mode" : "Supabase"}</Badge>
@@ -319,8 +319,8 @@ function DataTab() {
           )}
           <dl className="grid grid-cols-2 gap-x-4 gap-y-1 pt-2 text-xs">
             {ENTITY_NAMES.filter((e) => e !== "app_settings").map((e) => (
-              <div key={e} className="flex justify-between border-b border-slate-100 py-1">
-                <dt className="text-slate-500">{e}</dt>
+              <div key={e} className="flex justify-between border-b border-line py-1">
+                <dt className="text-muted">{e}</dt>
                 <dd className="tabular">{data[e].length}</dd>
               </div>
             ))}
@@ -337,7 +337,7 @@ function DataTab() {
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
-          {!admin ? <p className="text-sm text-slate-500">Only administrators can change data in bulk.</p> : null}
+          {!admin ? <p className="text-sm text-muted">Only administrators can change data in bulk.</p> : null}
           {admin && (isEmpty || !data.aop_plans.length) ? (
             <Button className="w-full justify-start" variant="secondary" loading={busy === "ref"} onClick={() => run("ref", initializeReference, "Reference data loaded")}>
               <Database /> Load reference data (AOP 2028, WACS workbook, EMB permits)
@@ -403,7 +403,7 @@ function DataTab() {
             <li>wwdp-permit.pdf — Wastewater Discharge Permit DP-R01-24-12363 (PSU-GLH)</li>
             <li>psu logo.jpg — official seal, displayed unaltered</li>
           </ul>
-          <p className="mt-2 text-xs text-slate-500">Copies are kept unchanged in docs/reference. See docs/REQUIREMENTS.md for the extraction report and open questions.</p>
+          <p className="mt-2 text-xs text-muted">Copies are kept unchanged in docs/reference. See docs/REQUIREMENTS.md for the extraction report and open questions.</p>
         </CardContent>
       </Card>
     </div>
@@ -422,7 +422,7 @@ function AuditTab() {
         </div>
       </CardHeader>
       {logs.length === 0 ? (
-        <CardContent className="text-sm text-slate-500">No changes recorded yet.</CardContent>
+        <CardContent className="text-sm text-muted">No changes recorded yet.</CardContent>
       ) : (
         <TableWrap>
           <Table>

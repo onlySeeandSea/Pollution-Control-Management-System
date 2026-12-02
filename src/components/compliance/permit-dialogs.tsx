@@ -170,7 +170,7 @@ export function MonitoringDialog({ record, presetPermitId, onClose }: { record: 
       }
     >
       {permits.length === 0 ? (
-        <p className="text-sm text-slate-500">No permit with effluent standards is registered.</p>
+        <p className="text-sm text-muted">No permit with effluent standards is registered.</p>
       ) : (
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -193,9 +193,9 @@ export function MonitoringDialog({ record, presetPermitId, onClose }: { record: 
               <Input id="mr-lab" value={laboratory} onChange={(e) => setLaboratory(e.target.value)} placeholder="DENR-recognized environmental laboratory" />
             </Field>
           </div>
-          <div className="overflow-x-auto rounded-lg border border-slate-200">
+          <div className="overflow-x-auto rounded-lg border border-line">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase text-muted">
                 <tr>
                   <th className="px-3 py-2 text-left">Parameter</th>
                   <th className="px-3 py-2 text-left">Standard</th>
@@ -205,7 +205,7 @@ export function MonitoringDialog({ record, presetPermitId, onClose }: { record: 
               </thead>
               <tbody>
                 {checks.map((c) => (
-                  <tr key={c.parameter} className="border-t border-slate-100">
+                  <tr key={c.parameter} className="border-t border-line">
                     <td className="px-3 py-1.5 font-medium">{c.parameter}</td>
                     <td className="px-3 py-1.5 text-slate-600">{c.standard}</td>
                     <td className="px-3 py-1.5">
@@ -213,24 +213,24 @@ export function MonitoringDialog({ record, presetPermitId, onClose }: { record: 
                         <Input
                           aria-label={`${c.parameter} result`}
                           inputMode="decimal"
-                          className={cn("h-8 w-28", errors[c.parameter] && "border-red-500")}
+                          className={cn("h-8 w-28", errors[c.parameter] && "border-bad")}
                           value={vals[c.parameter] ?? ""}
                           onChange={(e) => setVals((x) => ({ ...x, [c.parameter]: e.target.value }))}
                         />
-                        <span className="text-xs text-slate-500">{c.unit}</span>
+                        <span className="text-xs text-muted">{c.unit}</span>
                       </div>
                     </td>
                     <td className="px-3 py-1.5 text-xs">
-                      {c.value === null ? <span className="text-slate-400">—</span> : c.exceeds ? <span className="font-semibold text-red-600">Exceeds</span> : <span className="text-emerald-700">Within standard</span>}
+                      {c.value === null ? <span className="text-slate-400">—</span> : c.exceeds ? <span className="font-semibold text-bad">Exceeds</span> : <span className="text-ok">Within standard</span>}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          {errors.values ? <p className="text-xs text-red-600">{errors.values}</p> : null}
+          {errors.values ? <p className="text-xs text-bad">{errors.values}</p> : null}
           {exceed.length ? (
-            <p className="flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200">
+            <p className="flex items-start gap-2 rounded-lg bg-bad-bg p-3 text-sm text-bad ring-1 ring-[#f4c2c2]">
               <AlertTriangle className="mt-0.5 size-4 shrink-0" />
               {exceed.length} parameter(s) exceed the standard. Saving will open a 24-hour exceedance incident report (JD duty 13).
             </p>

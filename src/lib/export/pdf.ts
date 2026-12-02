@@ -1,14 +1,14 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
 import { INSTITUTION_LINES, type ReportSection, type ReportSpec } from "./report-spec";
 
-const BRAND = rgb(0.102, 0.184, 0.722); // #1A2FB8
-const NAVY = rgb(0.043, 0.122, 0.478);
-const GOLD = rgb(0.96, 0.77, 0.09);
-const TEXT = rgb(0.09, 0.11, 0.2);
-const MUTED = rgb(0.42, 0.45, 0.5);
-const LINE = rgb(0.8, 0.82, 0.86);
-const SUBTLE_FILL = rgb(0.933, 0.945, 0.984);
-const TOTAL_FILL = rgb(0.992, 0.953, 0.769);
+const BRAND = rgb(0.027, 0.231, 0.471); // #073B78 PSU blue
+const NAVY = rgb(0.02, 0.173, 0.353); // #052C5A
+const GOLD = rgb(0.98, 0.8, 0.082); // #FACC15 PSU yellow
+const TEXT = rgb(0.09, 0.145, 0.329); // #172554
+const MUTED = rgb(0.392, 0.455, 0.545); // #64748B
+const LINE = rgb(0.804, 0.839, 0.89); // #CDD6E3
+const SUBTLE_FILL = rgb(0.91, 0.937, 0.973); // #E8EFF8
+const TOTAL_FILL = rgb(0.996, 0.965, 0.839); // #FEF6D6
 const WHITE = rgb(1, 1, 1);
 
 const WIN_ANSI_EXTRA = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ";
@@ -140,10 +140,10 @@ function drawHeader(ctx: Ctx) {
   if (spec.notice) {
     const lines = wrap(spec.notice, ctx.bold, 8.5, width - margin * 2 - 16);
     const h = lines.length * 11 + 10;
-    page.drawRectangle({ x: margin, y: ctx.y - h + 8, width: width - margin * 2, height: h, color: rgb(1, 0.97, 0.86), borderColor: GOLD, borderWidth: 0.8 });
+    page.drawRectangle({ x: margin, y: ctx.y - h + 8, width: width - margin * 2, height: h, color: rgb(0.996, 0.976, 0.882), borderColor: GOLD, borderWidth: 0.8 });
     let yy = ctx.y - 3;
     for (const l of lines) {
-      page.drawText(l, { x: margin + 8, y: yy, size: 8.5, font: ctx.bold, color: rgb(0.45, 0.33, 0) });
+      page.drawText(l, { x: margin + 8, y: yy, size: 8.5, font: ctx.bold, color: rgb(0.541, 0.38, 0) });
       yy -= 11;
     }
     ctx.y -= h + 8;
@@ -241,7 +241,7 @@ function drawSection(ctx: Ctx, s: ReportSection) {
       drawHeaderRow();
     }
     let x = ctx.margin;
-    const fill = style === "total" ? TOTAL_FILL : style === "subtotal" || style === "group" ? SUBTLE_FILL : ri % 2 ? rgb(0.985, 0.987, 0.995) : WHITE;
+    const fill = style === "total" ? TOTAL_FILL : style === "subtotal" || style === "group" ? SUBTLE_FILL : ri % 2 ? rgb(0.973, 0.98, 0.988) : WHITE;
     cells.forEach((lines, i) => {
       ctx.page.drawRectangle({ x, y: ctx.y - h, width: widths[i], height: h, color: fill, borderColor: LINE, borderWidth: 0.4 });
       const align = s.columns[i]?.align ?? "left";

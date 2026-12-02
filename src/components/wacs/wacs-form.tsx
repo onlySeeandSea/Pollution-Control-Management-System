@@ -210,7 +210,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
                     </span>
                     <span className="min-w-0">
                       <span className={cn("block max-w-40 font-medium leading-tight", s.value === step ? "text-brand-900" : "text-slate-700")}>{s.label}</span>
-                      {total !== null ? <span className="block text-slate-500 tabular">{formatNumber(total)} kg</span> : null}
+                      {total !== null ? <span className="block text-muted tabular">{formatNumber(total)} kg</span> : null}
                     </span>
                   </button>
                 </li>
@@ -267,7 +267,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
               <p className="mb-1.5 text-sm font-medium text-slate-700">Sampling dates</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                 {WACS_DAYS.map((d, i) => (
-                  <Field key={d} label={<span className="text-xs text-slate-500">{d}</span>} htmlFor={`w-day${i}`} error={headerErrors[`day${i}`]}>
+                  <Field key={d} label={<span className="text-xs text-muted">{d}</span>} htmlFor={`w-day${i}`} error={headerErrors[`day${i}`]}>
                     <Input
                       id={`w-day${i}`}
                       type="date"
@@ -285,7 +285,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
               <FileUp className="size-5 text-brand-600" />
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-medium text-ink">Import weights from Excel</p>
-                <p className="text-xs text-slate-500">Reads the “WACS” sheet of a workbook in the standardized format (Day 1–DAY 5 columns F–J).</p>
+                <p className="text-xs text-muted">Reads the “WACS” sheet of a workbook in the standardized format (Day 1–DAY 5 columns F–J).</p>
               </div>
               <input
                 ref={fileRef}
@@ -319,7 +319,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
           </CardHeader>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-muted">
                 <tr>
                   <th className="sticky left-0 z-10 w-[34%] bg-slate-50 px-3 py-2 text-left font-semibold">Sub-Category</th>
                   {WACS_DAYS.map((d, i) => (
@@ -356,7 +356,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
                     );
                   return (
                     <Fragment key={r.code}>
-                      <tr className="border-t border-slate-100">
+                      <tr className="border-t border-line">
                         <td className={cn("sticky left-0 z-10 bg-white px-3 py-1.5", r.group && "pl-6")}>
                           <span className="text-slate-700">{r.label}</span>
                           {r.specify ? (
@@ -365,7 +365,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
                               placeholder="Specify…"
                               value={specify[r.code] ?? ""}
                               onChange={(e) => setSpecify((s) => ({ ...s, [r.code]: e.target.value }))}
-                              className={cn("mt-1 h-8 text-xs", missingSpecify.includes(r) && "border-amber-400")}
+                              className={cn("mt-1 h-8 text-xs", missingSpecify.includes(r) && "border-gold-400")}
                             />
                           ) : null}
                         </td>
@@ -383,7 +383,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
                                 onChange={(e) => setCell(r.code, i, e.target.value)}
                                 className={cn(
                                   "h-8 w-full min-w-16 rounded-md border px-2 text-right text-sm tabular focus:outline-none focus:ring-2",
-                                  err ? "border-red-500 bg-red-50 focus:ring-red-500/20" : "border-slate-300 focus:border-brand-500 focus:ring-brand-500/20",
+                                  err ? "border-bad bg-bad-bg focus:ring-bad/20" : "border-slate-300 focus:border-brand-500 focus:ring-brand-500/20",
                                 )}
                               />
                             </td>
@@ -410,12 +410,12 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
               {WACS_DAYS.map((d, i) => (
                 <div key={d} className="flex items-center justify-between">
                   <span>
-                    {d} {header.dayDates[i] ? <span className="text-slate-500">({header.dayDates[i]})</span> : null}
+                    {d} {header.dayDates[i] ? <span className="text-muted">({header.dayDates[i]})</span> : null}
                   </span>
                   {dayFilled[i] ? <Badge variant="success">Weights recorded</Badge> : <Badge variant="warning">No data</Badge>}
                 </div>
               ))}
-              <div className="flex items-center justify-between border-t border-slate-100 pt-2">
+              <div className="flex items-center justify-between border-t border-line pt-2">
                 <span>Invalid cells</span>
                 <Badge variant={invalidCells.length ? "danger" : "success"}>{invalidCells.length}</Badge>
               </div>
@@ -423,7 +423,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
                 <span>“Others (specify)” without description</span>
                 <Badge variant={missingSpecify.length ? "warning" : "success"}>{missingSpecify.length}</Badge>
               </div>
-              <p className="pt-2 text-xs text-slate-500">Drafts can be saved at any time. Submitting requires data for all five days.</p>
+              <p className="pt-2 text-xs text-muted">Drafts can be saved at any time. Submitting requires data for all five days.</p>
             </CardContent>
           </Card>
           <Card>
@@ -438,7 +438,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
         </div>
       ) : null}
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-t border-line bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex gap-2">
           <Button variant="outline" disabled={stepIndex <= 0} onClick={() => setStep(steps[stepIndex - 1].value)}>
             <ChevronLeft /> Back
@@ -448,7 +448,7 @@ export function WacsStudyForm({ study, entries }: { study?: WacsStudy; entries?:
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <span className="hidden text-sm text-slate-500 sm:inline">
+          <span className="hidden text-sm text-muted sm:inline">
             Total <span className="font-semibold text-ink tabular">{formatNumber(grand)} kg</span>
           </span>
           <Button variant="secondary" onClick={() => save(false)} loading={busy === "draft"} disabled={!!busy}>

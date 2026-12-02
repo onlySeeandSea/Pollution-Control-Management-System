@@ -111,8 +111,9 @@ export function activityProgress(
 
 export const AOP_STATUSES = ["Not Started", "Ongoing", "Completed", "Delayed"] as const;
 
-export function aopStatusVariant(s: AopActivity["status"]): "success" | "brand" | "danger" | "neutral" {
-  return s === "Completed" ? "success" : s === "Ongoing" ? "brand" : s === "Delayed" ? "danger" : "neutral";
+export function aopStatusVariant(s: AopActivity["status"]): "success" | "brand" | "warning" | "neutral" {
+  // Same mapping as the dashboard chart: gray / PSU blue / green / PSU yellow.
+  return s === "Completed" ? "success" : s === "Ongoing" ? "brand" : s === "Delayed" ? "warning" : "neutral";
 }
 
 /* ============================ WACS ============================ */

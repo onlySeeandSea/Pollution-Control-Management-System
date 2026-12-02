@@ -31,7 +31,7 @@ import { evaluateResult, permitStatus, smrDeadlines } from "@/lib/compliance";
 import { accreditationInfo, complianceStatus } from "@/lib/reports";
 import { daysBetween, formatDate, formatDateTime, formatKg, formatNumber, formatPercent, parseDate, sum, toDateInput as todayInput } from "@/lib/utils";
 
-const STATUS_COLORS: Record<string, string> = { "Not Started": "#94a3b8", Ongoing: "#1f3bcc", Completed: "#2f9e44", Delayed: "#d9480f" };
+const STATUS_COLORS: Record<string, string> = { "Not Started": "#94a3b8", Ongoing: "#073b78", Completed: "#15803d", Delayed: "#facc15" };
 
 export default function DashboardPage() {
   const { data, settings } = useData();
@@ -110,25 +110,24 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 p-5 text-white shadow-card sm:p-6">
-        <div className="absolute -right-10 -top-16 size-56 rounded-full bg-gold-400/15" aria-hidden />
+      <section className="relative overflow-hidden rounded-card border-b-4 border-gold-400 bg-brand-700 p-5 text-white shadow-card sm:p-6">
         <div className="relative flex flex-wrap items-center gap-4">
-          <PsuLogo size={64} className="rounded-2xl" />
+          <PsuLogo size={64} />
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">{settings.institutionName}</p>
-            <h1 className="text-xl font-semibold sm:text-2xl">Pollution Control Management System</h1>
-            <p className="text-sm text-brand-100/85">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">{settings.institutionName}</p>
+            <h1 className="text-xl font-bold sm:text-2xl">Pollution Control Management System</h1>
+            <p className="text-sm text-[#c7d6ec]">
               {settings.officeName} · Welcome, {user?.fullName}
             </p>
           </div>
           {plan ? (
-            <div className="w-full rounded-xl bg-white/10 p-3 ring-1 ring-white/15 sm:w-72">
-              <div className="flex items-center justify-between text-xs text-brand-100">
+            <div className="w-full rounded-lg bg-white/10 p-3 ring-1 ring-white/15 sm:w-72">
+              <div className="flex items-center justify-between text-xs text-sidebar-text">
                 <span>{plan.title}</span>
                 <span className="font-semibold text-white tabular">{formatPercent(avgProgress, 0)}</span>
               </div>
               <Progress value={avgProgress} tone="gold" className="mt-2 bg-white/15" />
-              <p className="mt-1.5 text-[11px] text-brand-100/80">Average progress of all KPIs against their total targets</p>
+              <p className="mt-1.5 text-[11px] text-brand-200">Average progress of all KPIs against their total targets</p>
             </div>
           ) : null}
         </div>
@@ -220,7 +219,7 @@ export default function DashboardPage() {
               </div>
             </>
           ) : (
-            <p className="py-8 text-center text-sm text-slate-500">Submit a WACS study to see its composition here.</p>
+            <p className="py-8 text-center text-sm text-muted">Submit a WACS study to see its composition here.</p>
           )}
         </ChartCard>
       </div>
@@ -234,9 +233,9 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="p-0">
             {upcoming.length === 0 ? (
-              <p className="p-5 text-sm text-slate-500">Nothing scheduled.</p>
+              <p className="p-5 text-sm text-muted">Nothing scheduled.</p>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-line">
                 {upcoming.map((u) => {
                   const d = daysBetween(today, parseDate(u.date) as Date);
                   return (
@@ -248,7 +247,7 @@ export default function DashboardPage() {
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium text-ink">{u.title}</p>
-                          <p className="truncate text-xs text-slate-500">
+                          <p className="truncate text-xs text-muted">
                             {u.kind} · {d === 0 ? "today" : d > 0 ? `in ${d} days` : "yesterday"}
                           </p>
                         </div>
@@ -331,13 +330,13 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="p-0">
             {recentLogs.length === 0 ? (
-              <p className="p-5 text-sm text-slate-500">No activity recorded yet. Changes you make will appear here.</p>
+              <p className="p-5 text-sm text-muted">No activity recorded yet. Changes you make will appear here.</p>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-line">
                 {recentLogs.map((l) => (
                   <li key={l.id} className="px-5 py-2.5">
                     <p className="text-sm text-ink">{l.summary}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted">
                       {l.actor} · {formatDateTime(l.createdAt)}
                     </p>
                   </li>
@@ -387,7 +386,7 @@ function Reminder({ children, tone, href, sample }: { children: ReactNode; tone:
 
 function QuickLink({ href, icon, label }: { href: string; icon: ReactNode; label: string }) {
   return (
-    <Link href={href} className="flex items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm font-medium text-ink transition hover:border-brand-300 hover:bg-brand-50 [&_svg]:size-4 [&_svg]:text-brand-700">
+    <Link href={href} className="flex items-center gap-3 rounded-lg border border-line p-3 text-sm font-medium text-ink transition hover:border-brand-300 hover:bg-brand-50 [&_svg]:size-4 [&_svg]:text-brand-700">
       {icon}
       {label}
     </Link>

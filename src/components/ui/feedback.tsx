@@ -38,10 +38,10 @@ const FeedbackContext = createContext<FeedbackContextValue | null>(null);
 
 const ICONS = { success: CheckCircle2, error: XCircle, info: Info, warning: AlertTriangle };
 const TONES = {
-  success: "border-emerald-200 [&_svg.lead]:text-emerald-600",
-  error: "border-red-200 [&_svg.lead]:text-red-600",
+  success: "border-[#b7e2c4] [&_svg.lead]:text-ok",
+  error: "border-[#f4c2c2] [&_svg.lead]:text-bad",
   info: "border-brand-200 [&_svg.lead]:text-brand-600",
-  warning: "border-amber-200 [&_svg.lead]:text-amber-600",
+  warning: "border-gold-400 [&_svg.lead]:text-warn",
 };
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {

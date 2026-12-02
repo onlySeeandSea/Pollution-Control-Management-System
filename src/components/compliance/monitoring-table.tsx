@@ -41,17 +41,17 @@ export function MonitoringTable({ results, onEdit }: { results: MonitoringResult
                 <TR key={r.id}>
                   <TD className="whitespace-nowrap">
                     {formatDate(r.sampleDate)}
-                    {r.resultsDate ? <p className="text-xs text-slate-500">results {formatDate(r.resultsDate)}</p> : null}
+                    {r.resultsDate ? <p className="text-xs text-muted">results {formatDate(r.resultsDate)}</p> : null}
                   </TD>
                   <TD>
                     {permit?.permitNo ?? "—"} <SampleBadge show={!!r.isSample} />
-                    <p className="text-xs text-slate-500">{r.laboratory}</p>
+                    <p className="text-xs text-muted">{r.laboratory}</p>
                   </TD>
                   <TD className="max-w-md text-xs">
                     {checks
                       .filter((c) => c.value !== null)
                       .map((c) => (
-                        <span key={c.parameter} className={c.exceeds ? "font-semibold text-red-600" : ""}>
+                        <span key={c.parameter} className={c.exceeds ? "font-semibold text-bad" : ""}>
                           {c.parameter} {formatNumber(c.value)} {c.unit}
                           {"; "}
                         </span>
@@ -84,7 +84,7 @@ export function MonitoringTable({ results, onEdit }: { results: MonitoringResult
                         <Button
                           size="iconSm"
                           variant="ghost"
-                          className="hover:text-red-600"
+                          className="hover:text-bad"
                           aria-label="Delete results"
                           onClick={async () => {
                             if (await confirm({ title: "Delete monitoring results?", destructive: true, confirmLabel: "Delete" })) {

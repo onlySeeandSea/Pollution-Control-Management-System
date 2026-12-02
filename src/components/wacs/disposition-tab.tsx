@@ -132,12 +132,12 @@ export function DispositionTab() {
             const off = sum(inCat.map((r) => r.quantityKg)) - on;
             return (
               <div key={b.key} className="bg-white p-4 text-sm">
-                <p className="text-xs font-semibold text-slate-500">
+                <p className="text-xs font-semibold text-muted">
                   Route {b.key} · {b.label}
                 </p>
                 <p className="mt-1 text-lg font-semibold text-ink tabular">{formatNumber(on)} kg</p>
-                <p className="text-xs text-slate-500">→ {b.dispositions.join(" / ")}</p>
-                {off > 0 ? <p className="mt-1 text-xs font-medium text-amber-700">{formatNumber(off)} kg recorded on another route</p> : null}
+                <p className="text-xs text-muted">→ {b.dispositions.join(" / ")}</p>
+                {off > 0 ? <p className="mt-1 text-xs font-medium text-warn">{formatNumber(off)} kg recorded on another route</p> : null}
               </div>
             );
           })}
@@ -189,7 +189,7 @@ export function DispositionTab() {
                   <TR key={r.id}>
                     <TD className="whitespace-nowrap">
                       {formatDate(r.dispositionDate)}
-                      <p className="text-xs text-slate-500">{r.campus}</p>
+                      <p className="text-xs text-muted">{r.campus}</p>
                     </TD>
                     <TD>
                       <span className="mr-1.5 inline-block size-2.5 rounded-sm align-middle" style={{ background: POLICY_WASTE_CATEGORIES.find((c) => c.key === r.category)?.color }} aria-hidden />
@@ -199,7 +199,7 @@ export function DispositionTab() {
                     <TD className="text-right font-medium tabular">{formatNumber(r.quantityKg)}</TD>
                     <TD className="text-xs">
                       {r.reference || "—"}
-                      {r.recordedBy ? <p className="text-slate-500">{r.recordedBy}</p> : null}
+                      {r.recordedBy ? <p className="text-muted">{r.recordedBy}</p> : null}
                     </TD>
                     <TD className="text-right">
                       <div className="flex justify-end gap-1">
@@ -212,7 +212,7 @@ export function DispositionTab() {
                           <Button
                             size="iconSm"
                             variant="ghost"
-                            className="hover:text-red-600"
+                            className="hover:text-bad"
                             aria-label="Delete entry"
                             onClick={async () => {
                               if (await confirm({ title: "Delete disposition entry?", destructive: true, confirmLabel: "Delete" })) {

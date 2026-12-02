@@ -189,7 +189,7 @@ function StudiesTab() {
                           {s.title}
                         </Link>{" "}
                         <SampleBadge show={!!s.isSample} />
-                        {s.building ? <p className="text-xs text-slate-500">{s.building}</p> : null}
+                        {s.building ? <p className="text-xs text-muted">{s.building}</p> : null}
                       </TD>
                       <TD>{s.campus}</TD>
                       <TD>
@@ -211,7 +211,7 @@ function StudiesTab() {
                             <Button
                               size="iconSm"
                               variant="ghost"
-                              className="hover:text-red-600"
+                              className="hover:text-bad"
                               aria-label={`Delete ${s.title}`}
                               title="Delete"
                               onClick={async () => {
@@ -234,8 +234,8 @@ function StudiesTab() {
           </TableWrap>
         )}
         <Pagination page={t.page} pageCount={t.pageCount} onPage={t.setPage} total={t.filtered.length} pageSize={t.pageSize} />
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-3">
-          <span className="text-xs text-slate-500">Summary report of the filtered studies</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-3">
+          <span className="text-xs text-muted">Summary report of the filtered studies</span>
           <ReportActions spec={spec} size="sm" />
         </div>
       </Card>
@@ -364,7 +364,7 @@ function AnalyticsTab() {
         <label className="flex items-center gap-2 text-sm text-slate-600">
           <input type="checkbox" checked={includeDrafts} onChange={(e) => setIncludeDrafts(e.target.checked)} className="size-4 accent-brand-700" /> Include drafts
         </label>
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-muted">
           {studies.length} stud{studies.length === 1 ? "y" : "ies"} · {formatNumber(grand)} kg
         </span>
         {anySample ? <SampleBadge /> : null}
@@ -449,7 +449,7 @@ function MonthlyCard() {
       <CardContent className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-medium text-ink">Monthly waste classification log</p>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted">
             {data.waste_generation_logs.length} entries across {years.length} year(s). Building × classification × month, as in the “WASTE CLASSIFICATION” sheet.
           </p>
         </div>

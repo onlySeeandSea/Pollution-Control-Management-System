@@ -82,7 +82,7 @@ export default function DocumentsPage() {
           {byCat.size ? (
             <BarList items={Array.from(byCat.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([label, value]) => ({ label, value }))} />
           ) : (
-            <p className="py-6 text-center text-sm text-slate-500">No documents yet.</p>
+            <p className="py-6 text-center text-sm text-muted">No documents yet.</p>
           )}
         </ChartCard>
       </div>
@@ -136,7 +136,7 @@ export default function DocumentsPage() {
                       <p className="font-medium text-ink">
                         {d.title} <SampleBadge show={!!d.isSample} />
                       </p>
-                      <p className="truncate text-xs text-slate-500" title={d.fileName}>
+                      <p className="truncate text-xs text-muted" title={d.fileName}>
                         {d.fileName} · v{d.version}
                         {d.campus ? ` · ${d.campus}` : ""}
                       </p>
@@ -144,7 +144,7 @@ export default function DocumentsPage() {
                     <TD className="max-w-48 text-xs">
                       {d.category}
                       {retentionFor(d.category) ? (
-                        <p className="mt-0.5 text-slate-500" title="Process Manual (Waste Disposal), Records">
+                        <p className="mt-0.5 text-muted" title="Process Manual (Waste Disposal), Records">
                           Keep until {formatDate(addYears(d.createdAt.slice(0, 10), retentionFor(d.category)!.retentionYears))} · {retentionFor(d.category)!.disposal}
                         </p>
                       ) : null}
@@ -153,7 +153,7 @@ export default function DocumentsPage() {
                     <TD className="whitespace-nowrap text-xs tabular">{formatBytes(d.sizeBytes)}</TD>
                     <TD className="whitespace-nowrap text-xs">
                       {formatDate(d.createdAt.slice(0, 10))}
-                      <p className="text-slate-500">{d.uploadedBy}</p>
+                      <p className="text-muted">{d.uploadedBy}</p>
                     </TD>
                     <TD className="whitespace-nowrap text-xs">{formatDate(d.updatedAt.slice(0, 10))}</TD>
                     <TD className="text-right">
@@ -175,7 +175,7 @@ export default function DocumentsPage() {
                           </Button>
                         ) : null}
                         {can("delete") ? (
-                          <Button size="iconSm" variant="ghost" className="hover:text-red-600" onClick={() => actions.remove(d)} aria-label={`Delete ${d.title}`} title="Delete">
+                          <Button size="iconSm" variant="ghost" className="hover:text-bad" onClick={() => actions.remove(d)} aria-label={`Delete ${d.title}`} title="Delete">
                             <Trash2 />
                           </Button>
                         ) : null}

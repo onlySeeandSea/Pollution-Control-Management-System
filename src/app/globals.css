@@ -1,39 +1,55 @@
 @import "tailwindcss";
 
 /*
- * PSU design tokens. Palette derived from the official seal (psu logo.jpg):
- * royal blue ring (#1c32cc range) and gold lion/lettering (#f5c518 range) on white.
- * The logo itself is never recoloured; the interface is built around it.
+ * PSU design tokens, matched to the PSU Preventive Maintenance System
+ * (PSU blue / white / yellow): primary #073B78, accent #FACC15, canvas #F3F6FA.
+ * The official seal is never recoloured; the interface is built around it.
  */
 @theme {
-  --color-brand-50: #eef1fd;
-  --color-brand-100: #dfe5fc;
-  --color-brand-200: #bfcaf8;
-  --color-brand-300: #93a5f1;
-  --color-brand-400: #5f78e6;
-  --color-brand-500: #3553da;
-  --color-brand-600: #1f3bcc;
-  --color-brand-700: #1a2fb8;
-  --color-brand-800: #172694;
-  --color-brand-900: #121e6e;
-  --color-brand-950: #0b1347;
+  --color-brand-50: #e8eff8;
+  --color-brand-100: #d5e2f2;
+  --color-brand-200: #a9c0e0;
+  --color-brand-300: #7d9dcb;
+  --color-brand-400: #4f78b2;
+  --color-brand-500: #245a9c;
+  --color-brand-600: #0a4a94;
+  --color-brand-700: #073b78;
+  --color-brand-800: #052c5a;
+  --color-brand-900: #04234a;
+  --color-brand-950: #031a38;
 
-  --color-gold-50: #fffbeb;
-  --color-gold-100: #fdf3c4;
-  --color-gold-200: #fbe68b;
-  --color-gold-300: #f8d752;
-  --color-gold-400: #f5c518;
-  --color-gold-500: #dcab08;
+  --color-gold-50: #fef9e1;
+  --color-gold-100: #fef6d6;
+  --color-gold-200: #fdeb9a;
+  --color-gold-300: #fcdc52;
+  --color-gold-400: #facc15;
+  --color-gold-500: #e3b308;
   --color-gold-600: #b08404;
-  --color-gold-700: #845f08;
+  --color-gold-700: #8a6100;
 
-  --color-ink: #141a33;
-  --color-canvas: #f5f7fc;
+  /* Status colours (soft background + strong text), as in PSU PMS */
+  --color-ok: #15803d;
+  --color-ok-bg: #e7f6ec;
+  --color-warn: #8a6100;
+  --color-warn-bg: #fef6d6;
+  --color-bad: #b91c1c;
+  --color-bad-bg: #fdeaea;
+  --color-info: #073b78;
+  --color-info-bg: #e5eef9;
+  --color-mute: #475569;
+  --color-mute-bg: #eef1f5;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --color-ink: #172554;
+  --color-muted: #64748b;
+  --color-line: #dfe5ee;
+  --color-canvas: #f3f6fa;
+  --color-sidebar-text: #dbe6f5;
 
-  --shadow-card: 0 1px 2px rgb(16 24 64 / 0.06), 0 1px 3px rgb(16 24 64 / 0.04);
-  --shadow-pop: 0 12px 32px -8px rgb(16 24 64 / 0.25);
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-card: 10px;
+  --shadow-card: 0 1px 2px rgb(7 59 120 / 0.06), 0 2px 8px rgb(7 59 120 / 0.05);
+  --shadow-pop: 0 20px 50px rgb(0 0 0 / 0.25);
 }
 
 @layer base {
@@ -44,7 +60,8 @@
     @apply bg-canvas text-ink antialiased;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    outline: 3px solid rgb(250 204 21 / 0.6);
+    outline-offset: 1px;
   }
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"]::-webkit-outer-spin-button {

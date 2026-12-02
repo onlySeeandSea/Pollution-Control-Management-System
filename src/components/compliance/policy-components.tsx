@@ -45,7 +45,7 @@ export function PolicyReference() {
             <Badge variant="brand">Read-only reference</Badge>
           </CardHeader>
           <CardContent>
-            <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">Effectivity: {POLICY_HEADER.effectivity}</p>
+            <p className="mb-4 rounded-lg bg-gold-50 p-3 text-sm text-warn ring-1 ring-gold-400">Effectivity: {POLICY_HEADER.effectivity}</p>
             <ol className="space-y-4">
               {POLICY_PROVISIONS.map((p) => (
                 <li key={p.code} className="flex gap-3">
@@ -72,16 +72,16 @@ export function PolicyReference() {
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             {POLICY_WASTE_CATEGORIES.map((c) => (
-              <div key={c.key} className="rounded-lg border border-slate-200 p-3 text-sm">
+              <div key={c.key} className="rounded-lg border border-line p-3 text-sm">
                 <p className="flex items-center gap-2 font-medium text-ink">
                   <span className="size-3 rounded-sm" style={{ background: c.color }} aria-hidden />
                   {c.label}
                 </p>
                 <p className="mt-1 text-slate-600">{c.definition}</p>
-                <p className="mt-1 text-xs text-slate-500">Examples: {c.examples}</p>
+                <p className="mt-1 text-xs text-muted">Examples: {c.examples}</p>
               </div>
             ))}
-            <p className="text-xs text-slate-500 sm:col-span-2">
+            <p className="text-xs text-muted sm:col-span-2">
               The standardized WACS form uses five classes (Hazardous and Special listed separately); the policy groups hazardous waste under Special Waste.
             </p>
           </CardContent>
@@ -92,7 +92,7 @@ export function PolicyReference() {
           <CardContent>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/policy-infographic.jpg" alt="Waste Segregation and Management policy infographic attached to the policy" className="w-full rounded-lg" />
-            <p className="mt-2 text-xs text-slate-500">Policy infographic for dissemination (attached to the policy document).</p>
+            <p className="mt-2 text-xs text-muted">Policy infographic for dissemination (attached to the policy document).</p>
           </CardContent>
         </Card>
         <Card>
@@ -125,12 +125,12 @@ export function PolicyReference() {
           <CardContent className="space-y-2 text-sm">
             {POLICY_HEADER.signatories.map((s) => (
               <div key={s.label}>
-                <p className="text-xs text-slate-500">{s.label}</p>
+                <p className="text-xs text-muted">{s.label}</p>
                 <p className="font-medium text-ink">{s.name}</p>
                 <p className="text-xs text-slate-600">{s.title}</p>
               </div>
             ))}
-            <p className="pt-1 text-xs text-slate-500">Source: {POLICY_HEADER.source}</p>
+            <p className="pt-1 text-xs text-muted">Source: {POLICY_HEADER.source}</p>
           </CardContent>
         </Card>
       </div>
@@ -222,9 +222,9 @@ function InspectionDialog({ record, onClose }: { record: PolicyInspection | null
             <Input id="pi-inspector" value={inspector} onChange={(e) => setInspector(e.target.value)} />
           </Field>
         </div>
-        <div className="overflow-x-auto rounded-lg border border-slate-200">
+        <div className="overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[620px] text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-slate-50 text-xs uppercase text-muted">
               <tr>
                 <th className="px-3 py-2 text-left">Policy</th>
                 <th className="px-3 py-2 text-left">Item</th>
@@ -237,7 +237,7 @@ function InspectionDialog({ record, onClose }: { record: PolicyInspection | null
             </thead>
             <tbody>
               {POLICY_CHECKLIST.map((c) => (
-                <tr key={c.key} className={cn("border-t border-slate-100", ratings[c.key] === "Non-compliant" && "bg-red-50/60")}>
+                <tr key={c.key} className={cn("border-t border-line", ratings[c.key] === "Non-compliant" && "bg-bad-bg/60")}>
                   <td className="px-3 py-1.5 text-xs font-semibold text-brand-800">{c.code}</td>
                   <td className="px-3 py-1.5">{c.item}</td>
                   {(["Compliant", "Non-compliant", "N/A"] as const).map((r) => (
@@ -257,7 +257,7 @@ function InspectionDialog({ record, onClose }: { record: PolicyInspection | null
             </tbody>
           </table>
         </div>
-        {errors.ratings ? <p className="text-xs text-red-600">{errors.ratings}</p> : null}
+        {errors.ratings ? <p className="text-xs text-bad">{errors.ratings}</p> : null}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Findings" htmlFor="pi-findings" error={errors.findings}>
             <Textarea id="pi-findings" value={findings} onChange={(e) => setFindings(e.target.value)} />
@@ -341,7 +341,7 @@ export function InspectionsTab() {
                       <TD className="whitespace-nowrap">{formatDate(i.inspectionDate)}</TD>
                       <TD>
                         <span className="font-medium text-ink">{i.unit}</span> <SampleBadge show={!!i.isSample} />
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-muted">
                           {i.campus} · {i.inspector}
                         </p>
                       </TD>
@@ -378,7 +378,7 @@ export function InspectionsTab() {
                             <Button
                               size="iconSm"
                               variant="ghost"
-                              className="hover:text-red-600"
+                              className="hover:text-bad"
                               aria-label={`Delete inspection of ${i.unit}`}
                               onClick={async () => {
                                 if (await confirm({ title: "Delete inspection?", description: i.unit, destructive: true, confirmLabel: "Delete" })) {
@@ -497,7 +497,7 @@ export function EventPlansTab() {
                   <TD className="whitespace-nowrap">{formatDate(e.eventDate)}</TD>
                   <TD>
                     <span className="font-medium text-ink">{e.eventName}</span> <SampleBadge show={!!e.isSample} />
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted">
                       {e.organizer} · {e.campus}
                       {e.venue ? ` · ${e.venue}` : ""}
                     </p>
@@ -505,7 +505,7 @@ export function EventPlansTab() {
                   <TD>
                     <Badge variant={statusVariant(e.status)}>{e.status}</Badge>
                     {e.reviewedBy ? (
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <p className="mt-0.5 text-xs text-muted">
                         {e.reviewedBy}, {formatDate(e.reviewedDate)}
                       </p>
                     ) : null}
@@ -557,7 +557,7 @@ export function EventPlansTab() {
                         <Button
                           size="iconSm"
                           variant="ghost"
-                          className="hover:text-red-600"
+                          className="hover:text-bad"
                           aria-label={`Delete ${e.eventName}`}
                           onClick={async () => {
                             if (await confirm({ title: "Delete event plan?", description: e.eventName, destructive: true, confirmLabel: "Delete" })) {

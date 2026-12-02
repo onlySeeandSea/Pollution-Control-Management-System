@@ -121,12 +121,12 @@ function StudyView({ study }: { study: WacsStudy }) {
                 ["Remarks", study.remarks || "—"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4">
-                  <dt className="shrink-0 text-slate-500">{k}</dt>
+                  <dt className="shrink-0 text-muted">{k}</dt>
                   <dd className="text-right">{v}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
               <ReportActions spec={spec} size="sm" />
               {can("edit") && study.status === "Submitted" ? (
                 <Button
@@ -146,7 +146,7 @@ function StudyView({ study }: { study: WacsStudy }) {
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="text-red-600 hover:bg-red-50"
+                  className="text-bad hover:bg-bad-bg"
                   onClick={async () => {
                     if (await confirm({ title: "Delete WACS study?", description: `"${study.title}" and all its weights will be permanently deleted.`, destructive: true, confirmLabel: "Delete study" })) {
                       await remove("wacs_studies", study.id, { audit: `Deleted WACS study "${study.title}"` });
@@ -168,7 +168,7 @@ function StudyView({ study }: { study: WacsStudy }) {
           {top.length ? (
             <BarList items={top.map((t) => ({ label: t.row.label, value: t.total, color: WACS_CATEGORIES.find((c) => c.code === t.row.category)?.color, hint: formatPercent(t.share) }))} unit="kg" />
           ) : (
-            <p className="py-6 text-center text-sm text-slate-500">No weights recorded.</p>
+            <p className="py-6 text-center text-sm text-muted">No weights recorded.</p>
           )}
         </ChartCard>
       </div>
@@ -176,7 +176,7 @@ function StudyView({ study }: { study: WacsStudy }) {
       <Card className="mb-5">
         <CardHeader>
           <CardTitle>WACS form — weight (kg)</CardTitle>
-          <span className="text-xs text-slate-500">Totals, sub-totals and % are computed</span>
+          <span className="text-xs text-muted">Totals, sub-totals and % are computed</span>
         </CardHeader>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-sm">
@@ -201,21 +201,21 @@ function StudyView({ study }: { study: WacsStudy }) {
                   <tr
                     key={c.row.code}
                     className={cn(
-                      "border-t border-slate-100",
+                      "border-t border-line",
                       c.row.kind === "group" && "bg-brand-50/70",
                       c.row.kind === "groupTotal" && "bg-slate-50 font-medium",
                       c.row.kind === "subtotal" && "bg-gold-50 font-semibold",
                     )}
                   >
                     {i === 0 ? (
-                      <td rowSpan={rows.length} className="border-r border-slate-200 bg-white px-3 py-2 align-top text-xs font-semibold text-ink">
+                      <td rowSpan={rows.length} className="border-r border-line bg-white px-3 py-2 align-top text-xs font-semibold text-ink">
                         <span className="mr-1.5 inline-block size-2.5 rounded-sm align-middle" style={{ background: cat.color }} aria-hidden />
                         {cat.label}
                       </td>
                     ) : null}
                     <td className={cn("px-3 py-1.5", c.row.group && c.row.kind !== "group" && "pl-6", c.row.kind === "group" && "text-xs font-semibold text-brand-900")}>
                       {c.row.label}
-                      {c.row.specify && c.specify ? <span className="text-slate-500">: {c.specify}</span> : null}
+                      {c.row.specify && c.specify ? <span className="text-muted">: {c.specify}</span> : null}
                     </td>
                     {c.row.kind === "group" ? (
                       <td colSpan={7} />
@@ -227,7 +227,7 @@ function StudyView({ study }: { study: WacsStudy }) {
                           </td>
                         ))}
                         <td className="px-3 py-1.5 text-right font-medium tabular">{formatNumber(c.total)}</td>
-                        <td className="px-3 py-1.5 text-right text-slate-500 tabular">{c.share === null ? "—" : formatPercent(c.share)}</td>
+                        <td className="px-3 py-1.5 text-right text-muted tabular">{c.share === null ? "—" : formatPercent(c.share)}</td>
                       </>
                     )}
                   </tr>
